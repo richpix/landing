@@ -20,6 +20,7 @@
       color: #2C2B28;
       line-height: 1.5;
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, h4, .logo, .nav-links a, .package-title, .cta-button {
@@ -69,14 +70,14 @@
       padding: 0 24px;
     }
 
-    /* Header */
+    /* Header + Hamburguesa */
     header {
-      background: rgba(254, 252, 248, 0.96);
+      background: rgba(254, 252, 248, 0.98);
       backdrop-filter: blur(4px);
       box-shadow: 0 4px 20px rgba(0,0,0,0.03);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
       border-bottom: 1px solid #EFE5D8;
     }
     .navbar {
@@ -84,7 +85,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 18px 0;
-      flex-wrap: wrap;
+      position: relative;
     }
     .logo h1 {
       font-size: 1.9rem;
@@ -96,10 +97,12 @@
       color: var(--gold);
       font-weight: 800;
     }
+    /* Desktop nav */
     .nav-links {
       display: flex;
       gap: 2rem;
       list-style: none;
+      transition: all 0.3s ease;
     }
     .nav-links a {
       text-decoration: none;
@@ -111,10 +114,113 @@
     .nav-links a:hover {
       color: var(--gold);
     }
+    /* Botón hamburguesa */
+    .hamburger {
+      display: none;
+      font-size: 1.9rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #2C2B28;
+      transition: 0.2s;
+      z-index: 1001;
+    }
+    .hamburger:hover {
+      color: var(--gold);
+    }
+
+    /* Media query mobile: nav-links se ocultan y muestran como menú desplegable */
+    @media (max-width: 880px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: #FEFCF8;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        padding: 2rem 1rem;
+        box-shadow: -8px 0 25px rgba(0,0,0,0.1);
+        transition: right 0.3s ease-in-out;
+        z-index: 1000;
+        border-left: 2px solid var(--gold);
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .nav-links li {
+        margin: 0;
+      }
+      .nav-links a {
+        font-size: 1.4rem;
+        font-weight: 600;
+      }
+      /* overlay oscuro opcional */
+      .menu-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.4);
+        backdrop-filter: blur(2px);
+        z-index: 999;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.2s;
+      }
+      .menu-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      body.menu-open {
+        overflow: hidden;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem !important;
+      }
+      .hero-tagline {
+        font-size: 1rem !important;
+      }
+      .packages-grid {
+        grid-template-columns: 1fr;
+      }
+      .features {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+      .steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      .step {
+        width: 90%;
+      }
+      .contact-section {
+        flex-direction: column;
+        padding: 1.8rem;
+      }
+      .diamond-spec {
+        flex-direction: column;
+      }
+      h2 {
+        font-size: 2rem;
+      }
+      .container {
+        padding: 0 18px;
+      }
+    }
 
     /* Hero */
     .hero {
-      background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1519167758482-3c7d6c3eb18d?w=1600&h=900&fit=crop') center/cover no-repeat;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1519167758482-3c7d6c3eb18d?w=1600&h=900&fit=crop') center/cover no-repeat;
       min-height: 85vh;
       display: flex;
       align-items: center;
@@ -167,10 +273,24 @@
       font-weight: 600;
       transition: 0.2s;
       text-decoration: none;
+      display: inline-block;
     }
     .btn-outline:hover {
       background: var(--gold);
       color: #2C2B28;
+    }
+    /* responsive buttons */
+    @media (max-width: 600px) {
+      .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        align-items: center;
+      }
+      .hero-buttons a {
+        text-align: center;
+        width: 80%;
+      }
     }
 
     /* Features Grid */
@@ -354,7 +474,7 @@
       color: var(--gold-dark);
     }
 
-    /* Catering sample */
+    /* Catering */
     .catering-show {
       background: #ffffff;
       border-radius: 32px;
@@ -375,7 +495,7 @@
       font-size: 0.85rem;
     }
 
-    /* Contact & Form */
+    /* Contact Section */
     .contact-section {
       display: flex;
       flex-wrap: wrap;
@@ -417,27 +537,28 @@
       font-size: 0.8rem;
       color: #6b6256;
     }
-    @media (max-width: 800px) {
-      .navbar {
-        flex-direction: column;
-        gap: 1rem;
+    .highlight {
+      background: linear-gradient(120deg, #FFF1DF 0%, #FFF1DF 40%, transparent 60%);
+      padding: 0 4px;
+    }
+    /* fix for header on small */
+    @media (max-width: 480px) {
+      .logo h1 {
+        font-size: 1.4rem;
       }
       .hero-content h1 {
-        font-size: 2.8rem;
+        font-size: 2rem !important;
       }
-      h2 {
-        font-size: 2.2rem;
+      .btn-primary, .btn-outline {
+        padding: 10px 20px;
+        font-size: 0.9rem;
       }
       .package-header h3 {
         font-size: 1.6rem;
       }
-      .steps {
-        gap: 1rem;
+      .contact-section {
+        padding: 1.5rem;
       }
-    }
-    .highlight {
-      background: linear-gradient(120deg, #FFF1DF 0%, #FFF1DF 40%, transparent 60%);
-      padding: 0 4px;
     }
   </style>
 </head>
@@ -448,7 +569,10 @@
       <div class="logo">
         <h1>HACIENDA <span>CAMELOT</span> DOME</h1>
       </div>
-      <ul class="nav-links">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menú">
+        <i class="fas fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
         <li><a href="#espacio">Espacio</a></li>
         <li><a href="#paquetes">Paquetes</a></li>
         <li><a href="#diamante">Diamante</a></li>
@@ -456,6 +580,7 @@
       </ul>
     </div>
   </div>
+  <div class="menu-overlay" id="menuOverlay"></div>
 </header>
 
 <main>
@@ -464,8 +589,10 @@
     <div class="container hero-content">
       <h1>Donde tu evento<br>se convierte en leyenda</h1>
       <div class="hero-tagline">Domo icónico · 3 albercas · 11,000 m² de jardines · Experiencia itinerante</div>
-      <a href="#paquetes" class="btn-primary">Explorar paquetes <i class="fas fa-arrow-right"></i></a>
-      <a href="#contacto" class="btn-outline" style="margin-left: 16px;">Agenda una visita</a>
+      <div class="hero-buttons">
+        <a href="#paquetes" class="btn-primary">Explorar paquetes <i class="fas fa-arrow-right"></i></a>
+        <a href="#contacto" class="btn-outline" style="margin-left: 0;">Agenda una visita</a>
+      </div>
     </div>
   </section>
 
@@ -583,7 +710,7 @@
       <p class="highlight" style="text-align: center; margin-top: 2rem; font-weight: 500;">Incluida en Platino, Gold y Diamante ✨</p>
     </div>
 
-    <!-- Diamond Destacado especial -->
+    <!-- Diamond destacado -->
     <div id="diamante">
       <div class="section-title"><h2>Diamante: un fin de semana inolvidable</h2></div>
       <div class="diamond-spec">
@@ -606,7 +733,7 @@
       </div>
     </div>
 
-    <!-- Catering digno de mención -->
+    <!-- Catering -->
     <div class="catering-show">
       <div class="section-title"><h2 style="margin-bottom: 0.5rem;">Gastronomía de autor</h2><p>Sabores que conquistan paladares</p></div>
       <div style="display: flex; flex-wrap: wrap; gap: 2rem;">
@@ -678,25 +805,58 @@
 </footer>
 
 <script>
-  // simple form submission prevention demo
-  const form = document.querySelector('.contact-form');
-  if(form){
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('¡Gracias por tu interés! Nos pondremos en contacto para coordinar tu visita o cotización personalizada.');
-      form.reset();
-    });
+  // Hamburguesa y overlay
+  const hamburger = document.getElementById('hamburgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  const overlay = document.getElementById('menuOverlay');
+  const body = document.body;
+
+  function toggleMenu() {
+    const isActive = navLinks.classList.contains('active');
+    if (!isActive) {
+      navLinks.classList.add('active');
+      overlay.classList.add('active');
+      body.classList.add('menu-open');
+      hamburger.innerHTML = '<i class="fas fa-times"></i>';
+    } else {
+      navLinks.classList.remove('active');
+      overlay.classList.remove('active');
+      body.classList.remove('menu-open');
+      hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+    }
   }
-  // smooth scroll
+
+  hamburger.addEventListener('click', toggleMenu);
+  overlay.addEventListener('click', toggleMenu);
+  // Cerrar menú al hacer click en un enlace
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (navLinks.classList.contains('active')) toggleMenu();
+    });
+  });
+
+  // Smooth scroll mejorado
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e){
-      const target = document.querySelector(this.getAttribute('href'));
+      const targetId = this.getAttribute('href');
+      if(targetId === "#") return;
+      const target = document.querySelector(targetId);
       if(target){
         e.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
+
+  // Formulario demo
+  const contactForm = document.querySelector('.contact-form');
+  if(contactForm){
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('¡Gracias por tu interés! Nos pondremos en contacto para coordinar tu visita o cotización personalizada.');
+      contactForm.reset();
+    });
+  }
 </script>
 </body>
 </html>
